@@ -1,0 +1,38 @@
+.DS_Store
+
+# Python
+__pycache__/
+*.py[cod]
+.pytest_cache/
+.ruff_cache/
+.mypy_cache/
+.venv/
+venv/
+
+# JavaScript / Vite
+node_modules/
+dist/
+.npm-cache/
+*.local
+
+# Environment and secrets
+.env
+.env.*
+!.env.example
+*.pem
+*.key
+*.p12
+*.crt
+
+# Runtime logs and local caches
+*.log
+.cache/
+.local/
+tmp/
+temp/
+.superpowers/**/state/
+
+# Database / local artifacts
+*.sqlite
+*.sqlite3
+*.db
