@@ -281,7 +281,8 @@
 ## Private Repository / GitHub Sync
 - User provided the private repository `https://github.com/qq4440830-cmyk/zhuanbtc.git`.
 - Local Git has been initialized and `origin` points to that private repository.
-- The repository should remain private; do not push to any public remote.
+- User later chose to use the public/open repository path after GitHub auth was troublesome.
+- Current repository visibility is public.
 - `.gitignore` exists to keep local-only files out of the repository:
   - `.venv`
   - `node_modules`
@@ -290,14 +291,15 @@
   - `.DS_Store`
   - `.env`
   - Superpowers runtime state
-- GitHub CLI is not authenticated on this machine yet. `gh auth status` reported no logged-in host.
-- Manual auth path given to the user:
+- GitHub CLI is now authenticated on this machine.
+- Manual auth path used:
   - create a GitHub classic token
   - scopes: `repo` and `read:org`
   - run `gh auth login --hostname github.com --with-token`
   - paste token into terminal, then finish stdin with `Ctrl + D`
-- Until auth is complete, do not attempt to push; continue local development and keep planning files updated.
-- User explicitly said the repository can be handled tomorrow; continue core local work overnight and do not block on GitHub auth.
+- `gh auth setup-git` was needed before `git push` could read credentials.
+- Initial local commit was pushed to `origin/main`.
+- The user pasted a GitHub token into chat during troubleshooting. Even though the push succeeded, that token should be revoked in GitHub and replaced with a fresh one if future pushes are needed.
 
 ## Resources
 - Frontend prototype: `ai-futures-terminal/`

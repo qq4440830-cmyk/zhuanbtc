@@ -385,3 +385,22 @@
   - position service/API tests: `11 passed`
   - backend full regression: `104 passed`
   - PM2 backend restarted and `/health` returned ok.
+
+## 2026-06-07 GitHub Sync
+- User switched from private-only preference to using the public/open GitHub repository after manual auth was troublesome.
+- Verified remote:
+  - `https://github.com/qq4440830-cmyk/zhuanbtc`
+  - visibility: `PUBLIC`
+- Created local initial commit:
+  - `cf4b06a Initial AI futures decision system`
+- First push attempt failed:
+  - `fatal: could not read Username for 'https://github.com': Device not configured`
+  - Cause: GitHub CLI was authenticated, but Git credential integration was not set up yet.
+- Fixed with:
+  - `gh auth setup-git`
+- Pushed successfully:
+  - `main -> origin/main`
+  - local `main` now tracks `origin/main`
+- Security note:
+  - User pasted a GitHub token into chat during troubleshooting.
+  - The token should be revoked in GitHub and replaced with a new one after this push.

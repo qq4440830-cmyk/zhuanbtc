@@ -112,11 +112,11 @@ Phase 6
 - [x] Initialize local Git repository.
 - [x] Add `.gitignore` for local caches, virtualenvs, build output, `.env`, and node modules.
 - [x] Set `origin` to the user's private GitHub repository `https://github.com/qq4440830-cmyk/zhuanbtc.git`.
-- [ ] Authenticate GitHub CLI on this machine with a token that includes `repo` and `read:org`.
-- [ ] Verify private repository access with `gh repo view qq4440830-cmyk/zhuanbtc`.
-- [ ] Stage safe project files only, excluding secrets/caches/build outputs.
-- [ ] Create the initial local commit and push to the private repository.
-- **Status:** pending
+- [x] Authenticate GitHub CLI on this machine with a token that includes `repo` and `read:org`.
+- [x] Verify repository access with `gh repo view qq4440830-cmyk/zhuanbtc`.
+- [x] Stage safe project files only, excluding secrets/caches/build outputs.
+- [x] Create the initial local commit and push to the GitHub repository.
+- **Status:** complete
 
 ## Decisions Made
 | Decision | Rationale |
@@ -140,7 +140,7 @@ Phase 6
 | Use risk-based position sizing | Opening trades is necessary for profit, but position size should be derived from max acceptable loss, stop distance, and risk score rather than fixed leverage or fixed margin. |
 | Use lightweight profiles instead of SaaS multi-tenancy | At most three people will use this. Each person should be able to fill their own API credentials and run their own profile without a heavy user-management system. |
 | Keep Binance liquidation WebSocket monitor disabled by default | Mac mini runtime should stay stable; the monitor can be enabled by env var when real-time liquidation collection is needed. |
-| Keep GitHub repository private | The project should not leak publicly; remote sync should use the user's private repo only after local GitHub authentication succeeds. |
+| GitHub repository is currently public | User changed direction after auth trouble and chose to use the public/open repository path for now. |
 | Historical losing groups force trial sizing | If a setup has entered `优先复盘`, even a strong current signal must be reduced to trial size until the data/model issue is reviewed. |
 | Store API keys locally but keep live trading locked | Three profiles can save exchange credentials for later automation, but responses are masked and simulation remains the default boundary. |
 | Enforce profile ownership on snapshot-based paper positions | `snapshot_id` alone is not enough in a three-user local tool; simulated positions must only be created from the selected user's own history. |
@@ -165,7 +165,7 @@ Phase 6
 | Event tooltip did not appear reliably | 1 | Replaced passive title-only behavior with explicit tooltip rendering. |
 | Source tags overflowed and consumed too much layout space | 1 | Reworked into compact source cards with truncation and hover full text. |
 | Unopened K-line history rows consumed too much space after order parameters were added | 1 | Added compact unopened rows; only directional records show full open/TP/SL/PnL columns. |
-| GitHub CLI has no authenticated host | 1 | Private repo access cannot be verified or pushed yet; user was given manual Token flow with `repo` and `read:org` scopes. |
+| GitHub CLI initially had no authenticated host | 1 | User completed Token auth with `repo` and `read:org`; `gh auth setup-git` was required before `git push` worked. |
 
 ## Notes
 - Current frontend URL: `http://127.0.0.1:5173/`
@@ -183,6 +183,8 @@ Phase 6
 - Latest known backend regression suite: `83 passed`
 - Current latest backend regression suite: `104 passed`
 - Frontend build is currently passing after profile selector and liquidation-source changes.
-- Local Git repository is initialized and `origin` points to the user's private GitHub repo `https://github.com/qq4440830-cmyk/zhuanbtc.git`; GitHub CLI is not logged in yet, so no remote push has been performed.
+- Local Git repository is initialized and `origin` points to `https://github.com/qq4440830-cmyk/zhuanbtc.git`; initial project commit has been pushed to `origin/main`.
+- The GitHub repository is currently public.
+- User pasted a GitHub token into chat during auth troubleshooting; it should be revoked and replaced after push.
 - Last checkpoint: 2026-06-07 03:12 CST. No new business code was changed during this checkpoint; only planning/context files were updated.
 - Latest core-work checkpoint: 2026-06-07 after user went to rest. Backend `104 passed`; frontend build passed; PM2 backend/frontend online; `/health` reports `agent_mode=stub`, `order_flow_collector=enabled`, `liquidation_monitor=disabled`.
